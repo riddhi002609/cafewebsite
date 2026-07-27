@@ -1,0 +1,6 @@
+{
+  "name": "The Caffeine Bar",
+  "description": "A modern, inviting cafe landing page with an elegant design, full-featured drink and food menu, shopping cart, and mock sign-in.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

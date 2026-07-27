@@ -1,0 +1,33 @@
+Backend Process Setup Steps
+
+1. Initialization & Dependencies:
+   - Installed `express`, `better-sqlite3`, and `cors`.
+   - Updated `package.json` scripts to use a custom server entry point (`server.ts`).
+   - The server script runs using `tsx` in development and compiles using `esbuild` for production.
+
+2. Database Configuration:
+   - Initialized a local SQLite database file (`cafe.db`) using `better-sqlite3`.
+   - Created database tables if they do not exist:
+     - `users`: Stores user email, name, and creation date.
+     - `bookings`: Stores table reservations. Links to `users` via `user_id`.
+     - `orders`: Stores overall order details and total amount. Links to `users` via `user_id`.
+     - `order_items`: Stores individual items inside an order, linked via `order_id`.
+
+3. Express Server Setup (`server.ts`):
+   - Created an Express app listening on port 3000.
+   - Configured `cors()` and `express.json()` middlewares.
+
+4. API Endpoints Implementation:
+   - POST `/api/signin`: Accepts email and name. Checks if the user exists in the `users` table; if not, creates a new user record.
+   - POST `/api/bookings`: Accepts reservation details. Resolves user by email or creates a new one. Inserts into the `bookings` table.
+   - POST `/api/orders`: Accepts cart items and total amount. Uses an SQLite transaction to ensure data integrity while inserting into `orders` and `order_items` tables.
+   - GET `/api/history`: Retrieves a user's bookings and past orders (including nested order items) by their email.
+
+5. Frontend Integration:
+   - `AuthModal.tsx`: Uses `/api/signin` to authenticate the user and retrieve their data.
+   - `CartDrawer.tsx`: Submits cart checkout data to `/api/orders`.
+   - `AboutContact.tsx`: Submits reservation data to `/api/bookings`.
+   - `HistoryModal.tsx`: Fetches user history from `/api/history` and displays past bookings and orders.
+
+6. Vite Middleware & Production Serving:
+   - The Express server acts as a unified entry point, running Vite in middleware mode during development and serving built static files from `dist/` in production.
